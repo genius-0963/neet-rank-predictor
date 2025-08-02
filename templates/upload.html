@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}NEET Rank Predictor - Upload OMR{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Upload Your OMR Sheet</h2>
+                <p class="text-center">Upload an image of your NEET OMR sheet to get detailed analysis and rank prediction.</p>
+                
+                <form method="post" enctype="multipart/form-data" class="mt-4">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">OMR Sheet Image (PNG, JPG)</label>
+                        <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Analyze OMR</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if submitted %}
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="card-title text-center">OMR Analysis Results</h3>
+                <div class="result-card">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Correct Answers</h5>
+                            <h3 class="text-success">{{ correct }}</h3>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Wrong Answers</h5>
+                            <h3 class="text-danger">{{ wrong }}</h3>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Unattempted</h5>
+                            <h3 class="text-warning">{{ unattempted }}</h3>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Total Score</h5>
+                            <h3 class="text-primary">{{ score }}</h3>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Percentage</h5>
+                            <h3>{{ percentage }}%</h3>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Predicted Rank</h5>
+                            <h3 class="text-primary">{{ predicted_rank }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="card-title">How OMR Analysis Works</h3>
+                <p>Our system uses computer vision technology to analyze your OMR sheet:</p>
+                <ol>
+                    <li>The uploaded image is processed to detect marked bubbles</li>
+                    <li>Your answers are compared with the NEET answer key</li>
+                    <li>Score is calculated using NEET marking scheme (+4 for correct, -1 for incorrect)</li>
+                    <li>Your predicted rank is determined based on the calculated score</li>
+                </ol>
+                <div class="alert alert-info">
+                    <strong>Note:</strong> For best results, upload a clear, well-lit image of your OMR sheet. The system currently supports a simplified version of the NEET OMR format with 10 questions for demonstration purposes.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

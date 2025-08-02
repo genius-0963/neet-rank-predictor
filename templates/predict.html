@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}NEET Rank Predictor - Predict Rank{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Predict Your NEET Rank</h2>
+                <p class="text-center">Enter your NEET score to get an estimated rank prediction based on historical data.</p>
+                
+                <form method="post" class="mt-4">
+                    <div class="mb-3">
+                        <label for="score" class="form-label">Your NEET Score (0-720)</label>
+                        <input type="number" class="form-control" id="score" name="score" min="0" max="720" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Predict Rank</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if submitted %}
+        <div class="card mt-4">
+            <div class="card-body text-center">
+                <h3 class="card-title">Prediction Results</h3>
+                <div class="result-card">
+                    <h4>Your NEET Score: {{ score }}</h4>
+                    <h2 class="text-primary mt-3">Predicted Rank: {{ predicted_rank }}</h2>
+                    <p class="mt-3">This prediction is based on historical NEET data and may vary from actual results.</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="card-title">About NEET Rank Prediction</h3>
+                <p>Our rank prediction model is trained on historical NEET examination data. The model uses a machine learning algorithm to establish the relationship between scores and ranks from previous years.</p>
+                <p>Factors that may affect actual rank include:</p>
+                <ul>
+                    <li>Number of candidates appearing for the exam</li>
+                    <li>Overall difficulty level of the current year's paper</li>
+                    <li>Changes in cutoff marks</li>
+                </ul>
+                <p class="text-muted"><small>Note: This is an estimation tool and should be used for reference purposes only.</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

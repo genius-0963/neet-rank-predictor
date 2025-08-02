@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}NEET Rank Predictor - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section mb-4">
+    <div class="container text-center">
+        <h1 class="display-4">Welcome to NEET Rank Predictor</h1>
+        <p class="lead">A machine learning service to predict your NEET rank based on your score or OMR sheet.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-calculator feature-icon"></i>
+                                <h3 class="card-title">Predict by Score</h3>
+                                <p class="card-text">Enter your NEET score and get an instant rank prediction based on historical data.</p>
+                                <a href="/predict" class="btn btn-primary">Predict Rank</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-file-earmark-image feature-icon"></i>
+                                <h3 class="card-title">Upload OMR Sheet</h3>
+                                <p class="card-text">Upload your OMR sheet image and get detailed analysis with score and rank prediction.</p>
+                                <a href="/upload" class="btn btn-primary">Upload OMR</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h2 class="card-title">How It Works</h2>
+                <div class="row mt-4">
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 stat-card">
+                            <i class="bi bi-input-cursor feature-icon"></i>
+                            <h4>1. Input Your Data</h4>
+                            <p>Enter your NEET score or upload your OMR sheet image.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 stat-card">
+                            <i class="bi bi-cpu feature-icon"></i>
+                            <h4>2. AI Processing</h4>
+                            <p>Our machine learning model analyzes your data using historical NEET results.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 stat-card">
+                            <i class="bi bi-graph-up feature-icon"></i>
+                            <h4>3. Get Results</h4>
+                            <p>Receive your predicted rank and detailed analysis instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
